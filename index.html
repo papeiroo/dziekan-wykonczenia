@@ -193,20 +193,6 @@
   }
   .btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
 
-  .hero-stats {
-    position:absolute; bottom:50px; right:60px;
-    display:flex; gap:44px; z-index:2;
-    opacity:0; animation: fadeUp .8s 1.1s forwards;
-  }
-  .stat-n {
-    font-family:'Playfair Display',serif; font-size:44px;
-    color:var(--gold); line-height:1;
-  }
-  .stat-l {
-    font-size:9px; letter-spacing:2px; text-transform:uppercase;
-    opacity:.45; margin-top:4px;
-  }
-
   @keyframes fadeUp {
     from { opacity:0; transform:translateY(24px); }
     to   { opacity:1; transform:translateY(0); }
@@ -515,7 +501,6 @@
     nav a:not(.nav-cta) { display:none; }
     section { padding:80px 30px; }
     .hero-content { padding:0 30px; }
-    .hero-stats { right:30px; }
     .svc-head, .ba-head, .op-head { grid-template-columns:1fr; }
     .svc-grid, .op-grid { grid-template-columns:1fr 1fr; }
     .about-wrap, .wycena-wrap, .kontakt-grid, .why-wrap { grid-template-columns:1fr; }
@@ -524,7 +509,6 @@
   }
   @media(max-width:680px){
     h1 { font-size:40px; }
-    .hero-stats { display:none; }
     .ba-grid, .svc-grid, .op-grid, .num-wrap, .why-nums { grid-template-columns:1fr; }
     .steps { grid-template-columns:1fr 1fr; }
     .steps::before { display:none; }
@@ -704,20 +688,7 @@
       <a href="tel:530214024" class="btn-ghost">📞 530 214 024</a>
     </div>
   </div>
-  <div class="hero-stats">
-    <div>
-      <div class="stat-n">200<sup style="font-size:24px">+</sup></div>
-      <div class="stat-l">Projektów</div>
-    </div>
-    <div>
-      <div class="stat-n">7</div>
-      <div class="stat-l">Lat doświadczenia</div>
-    </div>
-    <div>
-      <div class="stat-n">100<sup style="font-size:24px">%</sup></div>
-      <div class="stat-l">Zadowolonych klientów</div>
-    </div>
-  </div>
+  
 </section>
 
 <!-- ══ TAPE ══ -->
