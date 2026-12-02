@@ -659,7 +659,8 @@
   .ba-head > div { flex: 1; }
   .ba-head h2 { margin: 10px 0 0; }
   .ba-head .desc { max-width: 420px; color: rgba(255,255,255,0.6); line-height: 1.7; flex-shrink: 0; margin: 0; }
-  .ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .ba-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  @media(max-width:1100px){ .ba-grid { grid-template-columns: 1fr 1fr; } }
   .ba-card { position: relative; border-radius: 8px; overflow: hidden; background: #111; box-shadow: 0 8px 40px rgba(0,0,0,0.5); }
   .ba-card-label {
     position: absolute; top: 14px; left: 14px; z-index: 10;
@@ -969,6 +970,30 @@
         <img class="ba-img" src="img/realizacje/blok-calosc-po-4x3.webp" alt="Łazienka w bloku — cała przemiana — po remoncie" loading="lazy" draggable="false">
         <img class="ba-img after" src="img/realizacje/blok-calosc-przed-4x3.webp" alt="Łazienka w bloku — cała przemiana — przed remontem" loading="lazy" draggable="false">
         <div class="ba-handle" id="bs4-handle"></div>
+      </div>
+      <div class="ba-labels">
+        <span class="ba-lbl before">◀ Przed</span>
+        <span class="ba-lbl after">Po ▶</span>
+      </div>
+    </div>
+    <div class="ba-card rv d1">
+      <div class="ba-card-label">Prysznic i pralka</div>
+      <div class="ba-slider" id="bs5">
+        <img class="ba-img" src="img/realizacje/blok-prysznic-po-4x3.webp" alt="Prysznic i pralka — po remoncie" loading="lazy" draggable="false">
+        <img class="ba-img after" src="img/realizacje/blok-prysznic-przed-4x3.webp" alt="Prysznic i pralka — przed remontem" loading="lazy" draggable="false">
+        <div class="ba-handle" id="bs5-handle"></div>
+      </div>
+      <div class="ba-labels">
+        <span class="ba-lbl before">◀ Przed</span>
+        <span class="ba-lbl after">Po ▶</span>
+      </div>
+    </div>
+    <div class="ba-card rv d2">
+      <div class="ba-card-label">Strefa WC</div>
+      <div class="ba-slider" id="bs6">
+        <img class="ba-img" src="img/realizacje/blok-wc-po-4x3.webp" alt="Strefa WC — po remoncie" loading="lazy" draggable="false">
+        <img class="ba-img after" src="img/realizacje/blok-wc-przed-4x3.webp" alt="Strefa WC — przed remontem" loading="lazy" draggable="false">
+        <div class="ba-handle" id="bs6-handle"></div>
       </div>
       <div class="ba-labels">
         <span class="ba-lbl before">◀ Przed</span>
