@@ -558,6 +558,17 @@
     animation:ring 4s ease-in-out infinite;
   }
   .float-btn:hover { background:var(--gold-lite); }
+  .top-btn {
+    position:fixed; bottom:74px; right:98px; z-index:998;
+    width:46px; height:46px; border-radius:50%;
+    background:rgba(13,13,13,.85); border:1px solid var(--gold); color:var(--gold);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    opacity:0; visibility:hidden; transform:translateY(10px);
+    transition:opacity .3s, transform .3s, visibility .3s, background .3s, color .3s;
+  }
+  .top-btn.show { opacity:1; visibility:visible; transform:none; }
+  .top-btn:hover { background:var(--gold); color:var(--black); }
+  .top-btn svg { width:18px; height:18px; }
   @keyframes ring {
     0%,70%,100%{transform:rotate(0)}
     72%{transform:rotate(14deg)}
@@ -1295,6 +1306,7 @@
 </div>
 
 <!-- FLOAT PHONE -->
+<button type="button" class="top-btn" id="topBtn" aria-label="Wróć na górę strony" title="Na górę"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
 <a href="tel:+48729932297" class="float-btn" title="Zadzwoń: 729 932 297" aria-label="Zadzwoń: 729 932 297">📞</a>
 
 <script>
@@ -1521,6 +1533,14 @@ function submitForm(btn){
     });
   }
 }
+</script>
+<script>
+(function(){
+  var t=document.getElementById('topBtn'); if(!t) return;
+  function upd(){ t.classList.toggle('show', window.scrollY > 500); }
+  window.addEventListener('scroll', upd, {passive:true}); upd();
+  t.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
 </script>
 </body>
 </html>
