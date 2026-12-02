@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel strony — Daniel Wykończenia pod klucz</title>
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --gold:#C8A84B; --gold-lite:#dcc06a; --bg:#0d0d0d; --b2:#141413; --b3:#1b1b19; --line:rgba(200,168,75,.18); --txt:#F4EED8; --mut:rgba(244,238,216,.55); --ok:#5fd27a; --err:#ff6b6b; }
+  *,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--txt); font-family:'Raleway',sans-serif; font-size:15px; line-height:1.5; min-height:100vh; }
+  h1,h2,h3 { font-family:'Playfair Display',serif; }
+  a { color:var(--gold); }
+  button { font-family:inherit; cursor:pointer; }
+  .wrap { max-width:920px; margin:0 auto; padding:0 20px 80px; }
+
+  /* top bar */
+  .bar { position:sticky; top:0; z-index:50; background:rgba(13,13,13,.96); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .bar-in { max-width:920px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+  .bar .logo { display:flex; align-items:center; gap:10px; margin-right:auto; text-decoration:none; }
+  .bar .logo b { font-family:'Playfair Display',serif; color:var(--gold); font-size:20px; letter-spacing:2px; }
+  .bar .logo span { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--mut); }
+  .status { font-size:13px; color:var(--mut); }
+  .status.dirty { color:var(--gold); }
+  .status.ok { color:var(--ok); }
+  .status.err { color:var(--err); }
+  .btn { border:1px solid var(--gold); background:transparent; color:var(--gold); padding:10px 18px; font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; transition:background .2s,color .2s; }
+  .btn:hover { background:rgba(200,168,75,.12); }
+  .btn.main { background:var(--gold); color:#111; }
+  .btn.main:hover { background:var(--gold-lite); }
+  .btn:disabled { opacity:.4; cursor:not-allowed; }
+  .btn.sm { padding:6px 10px; font-size:11px; letter-spacing:1px; }
+  .btn.ghost { border-color:var(--line); color:var(--mut); }
+  .btn.ghost:hover { color:var(--txt); border-color:var(--gold); }
+  .btn.danger { border-color:rgba(255,107,107,.4); color:var(--err); }
+
+  /* login */
+  .login { max-width:520px; margin:70px auto 0; padding:40px 36px; border:1px solid var(--line); background:var(--b2); }
+  .login h1 { font-size:30px; margin-bottom:10px; }
+  .login p { color:var(--mut); margin-bottom:22px; font-size:14px; line-height:1.7; }
+  .login .row { display:flex; gap:10px; margin-top:16px; flex-wrap:wrap; }
+  .chk { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--mut); margin-top:12px; }
+  .hint { font-size:12.5px; color:var(--mut); margin-top:18px; line-height:1.7; border-top:1px solid var(--line); padding-top:16px; }
+
+  /* intro */
+  .intro { margin:34px 0 24px; }
+  .intro h1 { font-size:32px; }
+  .intro p { color:var(--mut); margin-top:8px; font-size:14px; line-height:1.7; }
+  .demo-note { margin-top:14px; padding:12px 16px; border:1px dashed var(--gold); color:var(--gold); font-size:13px; }
+
+  /* sections */
+  details.sec { border:1px solid var(--line); background:var(--b2); margin-bottom:14px; }
+  details.sec > summary { list-style:none; cursor:pointer; padding:18px 22px; display:flex; align-items:center; gap:12px; }
+  details.sec > summary::-webkit-details-marker { display:none; }
+  details.sec > summary h2 { font-size:19px; flex:1; }
+  details.sec > summary small { color:var(--mut); font-size:12.5px; font-family:'Raleway',sans-serif; display:block; margin-top:3px; font-weight:400; }
+  details.sec > summary::after { content:'+'; color:var(--gold); font-size:24px; line-height:1; transition:transform .2s; }
+  details.sec[open] > summary::after { transform:rotate(45deg); }
+  .sec-body { padding:4px 22px 24px; border-top:1px solid var(--line); }
+
+  .fld { margin-top:18px; }
+  .fld > label { display:block; font-size:11.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--gold); font-weight:700; margin-bottom:7px; }
+  .fld .help { font-size:12px; color:var(--mut); margin-top:5px; }
+  input[type=text], input[type=url], input[type=password], textarea, select {
+    width:100%; background:var(--bg); border:1px solid rgba(244,238,216,.16); color:var(--txt); padding:11px 13px;
+    font-family:inherit; font-size:15px; outline:none; transition:border-color .2s; border-radius:0; }
+  input:focus, textarea:focus, select:focus { border-color:var(--gold); }
+  textarea { min-height:88px; resize:vertical; line-height:1.6; }
+  select { appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),linear-gradient(135deg,var(--gold) 50%,transparent 50%); background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%; background-size:5px 5px; background-repeat:no-repeat; padding-right:34px; }
+  .toggle { display:inline-flex; align-items:center; gap:12px; cursor:pointer; user-select:none; }
+  .toggle input { display:none; }
+  .toggle .sw { width:46px; height:26px; border-radius:13px; background:#333; position:relative; transition:background .2s; flex-shrink:0; }
+  .toggle .sw::after { content:''; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; transition:left .2s; }
+  .toggle input:checked + .sw { background:var(--gold); }
+  .toggle input:checked + .sw::after { left:23px; }
+  .toggle .tl { font-size:14px; }
+
+  .list { margin-top:10px; display:flex; flex-direction:column; gap:12px; }
+  .item { border:1px solid rgba(244,238,216,.1); background:var(--b3); padding:4px 16px 16px; }
+  .item-head { display:flex; align-items:center; gap:8px; padding-top:12px; }
+  .item-head .num { font-family:'Playfair Display',serif; color:var(--gold); font-size:18px; min-width:30px; }
+  .item-head .ttl { flex:1; font-size:14px; color:var(--mut); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
+  .item .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+  .add { margin-top:12px; }
+  .icon-row { display:flex; align-items:center; gap:10px; }
+  .icon-prev { width:42px; height:42px; border:1px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--gold); flex-shrink:0; font-size:20px; }
+  .icon-prev svg { width:20px; height:20px; }
+
+  .toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%) translateY(30px); opacity:0; background:var(--b3); border:1px solid var(--gold); padding:14px 22px; font-size:14px; z-index:100; transition:all .3s; max-width:90vw; }
+  .toast.on { opacity:1; transform:translateX(-50%); }
+  .toast.err { border-color:var(--err); }
+  .hidden { display:none !important; }
+  @media(max-width:640px){ .item .grid2 { grid-template-columns:1fr; } .bar .logo span { display:none; } .login { margin-top:30px; padding:28px 22px; } }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div class="bar-in">
+    <a class="logo" href="index.html" target="_blank" title="Otwórz stronę"><b>DANIEL</b><span>Panel strony</span></a>
+    <span class="status" id="status"></span>
+    <button class="btn ghost hidden" id="btnPreview" type="button">Podgląd</button>
+    <button class="btn main hidden" id="btnSave" type="button" disabled>Zapisz na stronie</button>
+    <button class="btn ghost sm hidden" id="btnOut" type="button" title="Wyloguj">Wyloguj</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- LOGOWANIE -->
+  <div class="login" id="login">
+    <h1>Panel strony</h1>
+    <p>Tu zmienisz teksty na stronie: wolny termin, usługi, opinie klientów, telefon i inne. Żeby zapisywać zmiany, wklej klucz dostępu, który dostałeś.</p>
+    <div class="fld" style="margin-top:0">
+      <label for="tok">Klucz dostępu</label>
+      <input type="password" id="tok" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+    </div>
+    <label class="chk"><input type="checkbox" id="remember" checked> Zapamiętaj na tym urządzeniu</label>
+    <div class="row">
+      <button class="btn main" id="btnLogin" type="button">Zaloguj</button>
+      <button class="btn ghost" id="btnDemo" type="button">Tylko podgląd (bez zapisu)</button>
+    </div>
+    <div class="status err" id="loginErr" style="margin-top:14px"></div>
+    <div class="hint">Klucz zapisuje się tylko w tej przeglądarce. Nie wysyłaj go nikomu i nie loguj się na cudzym komputerze bez odznaczenia „Zapamiętaj”.</div>
+  </div>
+
+  <!-- EDYTOR -->
+  <div id="editor" class="hidden">
+    <div class="intro">
+      <h1>Treści strony</h1>
+      <p>Rozwiń sekcję, popraw tekst i kliknij <b>Zapisz na stronie</b>. Zmiany pojawią się na stronie po 1–2 minutach. Przycisk <b>Podgląd</b> pokazuje stronę z Twoimi zmianami, zanim je zapiszesz. W tytułach Enter oznacza nową linię.</p>
+      <div class="demo-note hidden" id="demoNote">Tryb podglądu: możesz wszystko edytować i oglądać w Podglądzie, ale zapis na stronie jest wyłączony.</div>
+    </div>
+    <div id="form"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var REPO = { owner:'papeiroo', repo:'dziekan-wykonczenia', branch:'main', path:'content.json' };
+  var API = 'https://api.github.com/repos/'+REPO.owner+'/'+REPO.repo+'/contents/'+REPO.path;
+  var LS_TOKEN = 'dz_panel_token', LS_PREV = 'dz_podglad';
+
+  var ICONS = {
+    umowa:['Umowa','<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>'],
+    faktura:['Faktura','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>'],
+    gwarancja:['Tarcza / gwarancja','<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>'],
+    etapy:['Schodki / etapy','<path d="M4 20h4v-5h4v-5h4V5h4"/>'],
+    oc:['Parasol / ubezpieczenie','<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>'],
+    porzadek:['Gwiazdki / porządek','<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>'],
+    materialy:['Kafelki / materiały','<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'],
+    wycena:['Pinezka / dojazd','<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>'],
+    osoba:['Osoba','<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>'],
+    aparat:['Aparat / zdjęcia','<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>'],
+    zegar:['Zegar / czas','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],
+    lista:['Lista kontrolna','<path d="M9 4h6v3H9z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M8.5 12l1.5 1.5 3-3M8.5 17h7"/>'],
+    certyfikat:['Medal / certyfikat','<circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/>'],
+    klucz:['Klucz','<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M15 12v2"/>'],
+    dom:['Dom','<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>'],
+    telefon:['Telefon','<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>'],
+    serce:['Serce','<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>']
+  };
+  function svg(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+((ICONS[k]||ICONS.klucz)[1])+'</svg>'; }
+
+  /* ── opis formularza ── */
+  var T = { t:'text' }, TA = { t:'area' }, B = { t:'bool' }, IC = { t:'icon' }, EM = { t:'emoji' };
+  var SCHEMA = [
+    { k:'termin', title:'Wolny termin', sub:'Zielona plakietka nad przyciskami na górze strony', f:[
+      { k:'pokaz', l:'Pokazuj plakietkę', t:'bool' },
+      { k:'tekst', l:'Tekst', t:'text', help:'Np. „Najbliższy wolny termin: marzec 2027” albo „Przyjmujemy zlecenia od zaraz”.' } ] },
+    { k:'kontakt', title:'Telefon', sub:'Numer we wszystkich przyciskach „Zadzwoń”, w kontakcie i w SMS-ie z formularza', f:[
+      { k:'telefon', l:'Numer telefonu', t:'text', help:'Wpisz tak, jak ma się wyświetlać, np. 729 932 297.' } ] },
+    { k:'hero', title:'Pierwszy ekran', sub:'Duży nagłówek na samej górze', f:[
+      { k:'nadtytul', l:'Mały napis nad tytułem', t:'text' },
+      { k:'tytul', l:'Tytuł', t:'area', help:'Enter = nowa linia.' },
+      { k:'opis', l:'Opis pod tytułem', t:'area' } ] },
+    { k:'uslugi', title:'Usługi', sub:'Karty „Co robimy najlepiej” — najlepiej 4 lub 8', f:[
+      { k:'tytul', l:'Tytuł sekcji', t:'text' },
+      { k:'opis', l:'Opis sekcji', t:'area' },
+      { k:'karty', l:'Karty usług', t:'list', item:'usługę', blank:{ ikona:'🔨', tytul:'', opis:'', plakietka:'' }, f:[
+        { k:'ikona', l:'Ikona (emoji)', t:'emoji' },
+        { k:'plakietka', l:'Złota plakietka (opcjonalnie)', t:'text', help:'Np. „Specjalizacja”. Zostaw puste, by ukryć.' },
+        { k:'tytul', l:'Nazwa usługi', t:'text', full:1 },
+        { k:'opis', l:'Opis', t:'area', full:1 } ] } ] },
+    { k:'dlaczego', title:'Dlaczego my', sub:'„Wszystko na papierze, nie na słowo” — 3 duże karty i małe atuty', f:[
+      { k:'tytul', l:'Tytuł sekcji', t:'area' },
+      { k:'opis', l:'Opis sekcji', t:'area' },
+      { k:'glowne', l:'Duże karty (najlepiej 3)', t:'list', item:'kartę', blank:{ ikona:'umowa', tytul:'', opis:'', plakietka:'' }, f:[
+        { k:'ikona', l:'Ikona', t:'icon' },
+        { k:'plakietka', l:'Złota plakietka (opcjonalnie)', t:'text' },
+        { k:'tytul', l:'Tytuł', t:'text', full:1 },
+        { k:'opis', l:'Opis', t:'area', full:1 } ] },
+      { k:'atuty', l:'Małe atuty (najlepiej 3 lub 6)', t:'list', item:'atut', blank:{ ikona:'klucz', tytul:'', opis:'' }, f:[
+        { k:'ikona', l:'Ikona', t:'icon' },
+        { k:'tytul', l:'Tytuł', t:'text' },
+        { k:'opis', l:'Opis', t:'area', full:1 } ] } ] },
+    { k:'dbamy', title:'Jak dbamy o remont', sub:'Sekcja z 4 punktami pod „Dlaczego my”', f:[
+      { k:'pokaz', l:'Pokazuj sekcję', t:'bool' },
+      { k:'tytul', l:'Tytuł sekcji', t:'area' },
+      { k:'opis', l:'Opis sekcji', t:'area' },
+      { k:'punkty', l:'Punkty (najlepiej 4)', t:'list', item:'punkt', blank:{ ikona:'klucz', tytul:'', opis:'' }, f:[
+        { k:'ikona', l:'Ikona', t:'icon' },
+        { k:'tytul', l:'Tytuł', t:'text' },
+        { k:'opis', l:'Opis', t:'area', full:1 } ] } ] },
+    { k:'proces', title:'Jak działamy', sub:'Kroki od telefonu do kluczy', f:[
+      { k:'tytul', l:'Tytuł sekcji', t:'area' },
+      { k:'kroki', l:'Kroki (najlepiej 5)', t:'list', item:'krok', blank:{ tytul:'', opis:'' }, f:[
+        { k:'tytul', l:'Nazwa kroku', t:'text' },
+        { k:'opis', l:'Opis', t:'text' } ] } ] },
+    { k:'opinie', title:'Opinie klientów', sub:'Sekcja pokaże się, gdy dodasz opinię albo link do Google', f:[
+      { k:'pokaz', l:'Pokazuj sekcję', t:'bool' },
+      { k:'tytul', l:'Tytuł sekcji', t:'text' },
+      { k:'link_google', l:'Link do opinii w Google', t:'url', help:'Link z wizytówki Google (przycisk „Poproś o opinie”). Pod opiniami pojawi się przycisk.' },
+      { k:'lista', l:'Opinie', t:'list', item:'opinię', blank:{ imie:'', zrodlo:'Google', gwiazdki:5, tekst:'' }, f:[
+        { k:'imie', l:'Imię klienta', t:'text', help:'Np. „Anna z Gdyni”.' },
+        { k:'zrodlo', l:'Skąd opinia', t:'text', help:'Np. Google, Facebook.' },
+        { k:'gwiazdki', l:'Gwiazdki', t:'stars' },
+        { k:'tekst', l:'Treść opinii', t:'area', full:1, help:'Wpisuj tylko prawdziwe opinie, najlepiej skopiowane z Google lub Facebooka.' } ] } ] }
+  ];
+
+  /* ── stan ── */
+  var data = null, sha = null, token = null, demo = false, saved = '';
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function toast(msg, err){ var t=$('toast'); t.textContent=msg; t.className='toast on'+(err?' err':''); clearTimeout(t._h); t._h=setTimeout(function(){ t.className='toast'+(err?' err':''); }, err?6000:3500); }
+  function status(msg, cls){ var s=$('status'); s.textContent=msg||''; s.className='status '+(cls||''); }
+  function isDirty(){ return JSON.stringify(data)!==saved; }
+  function changed(){ var d=isDirty(); $('btnSave').disabled = demo || !d; status(d?'Niezapisane zmiany':(demo?'Tryb podglądu':'Wszystko zapisane'), d?'dirty':(demo?'':'ok')); }
+
+  function b64enc(str){ var b=new TextEncoder().encode(str), s=''; for(var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
+  function b64dec(b64){ var s=atob(b64.replace(/\s/g,'')), a=new Uint8Array(s.length); for(var i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return new TextDecoder().decode(a); }
+
+  function gh(method, body){
+    return fetch(API + (method==='GET' ? '?ref='+REPO.branch+'&t='+Date.now() : ''), {
+      method:method, cache:'no-store',
+      headers:{ 'Authorization':'Bearer '+token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' },
+      body: body ? JSON.stringify(body) : undefined
+    }).then(function(r){
+      if(r.status===401) throw new Error('Nieprawidłowy albo wygasły klucz dostępu.');
+      if(r.status===403) throw new Error('Klucz nie ma uprawnień do zapisu na tej stronie.');
+      if(r.status===404) throw new Error('Nie znaleziono pliku z treściami albo klucz nie ma dostępu do repozytorium.');
+      if(r.status===409) throw new Error('Ktoś w międzyczasie zmienił treści. Odśwież panel i wprowadź zmiany jeszcze raz.');
+      if(!r.ok) throw new Error('Błąd serwera GitHub ('+r.status+'). Spróbuj za chwilę.');
+      return r.json();
+    });
+  }
+
+  /* ── budowanie formularza ── */
+  function fieldHTML(f, val, path){
+    var id='f_'+path.replace(/\W/g,'_'), h='<div class="fld'+(f.full?' full':'')+'" style="'+(f.full?'grid-column:1/-1':'')+'">';
+    if(f.t==='bool'){
+      return h+'<label class="toggle"><input type="checkbox" data-p="'+path+'" data-t="bool"'+(val!==false?' checked':'')+'><span class="sw"></span><span class="tl">'+esc(f.l)+'</span></label></div>';
+    }
+    h+='<label for="'+id+'">'+esc(f.l)+'</label>';
+    if(f.t==='area') h+='<textarea id="'+id+'" data-p="'+path+'">'+esc(val)+'</textarea>';
+    else if(f.t==='icon'){
+      h+='<div class="icon-row"><span class="icon-prev">'+svg(val)+'</span><select id="'+id+'" data-p="'+path+'" data-t="icon">';
+      Object.keys(ICONS).forEach(function(k){ h+='<option value="'+k+'"'+(k===val?' selected':'')+'>'+esc(ICONS[k][0])+'</option>'; });
+      h+='</select></div>';
+    }
+    else if(f.t==='stars'){
+      h+='<select id="'+id+'" data-p="'+path+'" data-t="num">';
+      for(var i=5;i>=1;i--) h+='<option value="'+i+'"'+(+val===i?' selected':'')+'>'+'★'.repeat(i)+' ('+i+')</option>';
+      h+='</select>';
+    }
+    else if(f.t==='emoji') h+='<div class="icon-row"><span class="icon-prev" data-emoji>'+esc(val)+'</span><input type="text" id="'+id+'" data-p="'+path+'" data-t="emoji" value="'+esc(val)+'" maxlength="8"></div>';
+    else h+='<input type="'+(f.t==='url'?'url':'text')+'" id="'+id+'" data-p="'+path+'" value="'+esc(val)+'">';
+    if(f.help) h+='<div class="help">'+esc(f.help)+'</div>';
+    return h+'</div>';
+  }
+  function listHTML(f, arr, path){
+    var h='<div class="fld"><label>'+esc(f.l)+'</label><div class="list">';
+    (arr||[]).forEach(function(it,i){
+      var p=path+'.'+i;
+      h+='<div class="item"><div class="item-head"><span class="num">'+(i+1)+'.</span><span class="ttl">'+esc(it.tytul||it.imie||'')+'</span>'
+        +'<button class="btn ghost sm" type="button" data-act="up" data-p="'+path+'" data-i="'+i+'" title="Wyżej"'+(i?'':' disabled')+'>▲</button>'
+        +'<button class="btn ghost sm" type="button" data-act="down" data-p="'+path+'" data-i="'+i+'" title="Niżej"'+(i<arr.length-1?'':' disabled')+'>▼</button>'
+        +'<button class="btn danger sm" type="button" data-act="del" data-p="'+path+'" data-i="'+i+'" title="Usuń">Usuń</button></div><div class="grid2">';
+      f.f.forEach(function(ff){ h+=fieldHTML(ff, it[ff.k], p+'.'+ff.k); });
+      h+='</div></div>';
+    });
+    h+='</div><button class="btn sm add" type="button" data-act="add" data-p="'+path+'">+ Dodaj '+esc(f.item)+'</button></div>';
+    return h;
+  }
+  function render(){
+    var open={}; document.querySelectorAll('details.sec').forEach(function(d){ open[d.dataset.k]=d.open; });
+    var h='';
+    SCHEMA.forEach(function(s){
+      var o=data[s.k]||(data[s.k]={});
+      h+='<details class="sec" data-k="'+s.k+'"'+(open[s.k]?' open':'')+'><summary><div style="flex:1"><h2>'+esc(s.title)+'</h2><small>'+esc(s.sub)+'</small></div></summary><div class="sec-body">';
+      s.f.forEach(function(f){ h+= f.t==='list' ? listHTML(f, o[f.k]||(o[f.k]=[]), s.k+'.'+f.k) : fieldHTML(f, o[f.k], s.k+'.'+f.k); });
+      h+='</div></details>';
+    });
+    $('form').innerHTML=h;
+  }
+  function getRef(path){ var ks=path.split('.'), last=ks.pop(), o=data; ks.forEach(function(k){ o=o[k]; }); return { o:o, k:last }; }
+
+  $('form').addEventListener('input', function(e){
+    var el=e.target, p=el.getAttribute('data-p'); if(!p) return;
+    var r=getRef(p), t=el.getAttribute('data-t'), v;
+    if(t==='bool') v=el.checked; else if(t==='num') v=parseInt(el.value,10); else v=el.value;
+    r.o[r.k]=v;
+    if(t==='icon') el.parentNode.querySelector('.icon-prev').innerHTML=svg(v);
+    if(t==='emoji') el.parentNode.querySelector('.icon-prev').textContent=v;
+    var item=el.closest('.item'); if(item && /\.(tytul|imie)$/.test(p)) item.querySelector('.ttl').textContent=v;
+    changed();
+  });
+  $('form').addEventListener('click', function(e){
+    var b=e.target.closest('button[data-act]'); if(!b) return;
+    var arr=getRef(b.getAttribute('data-p')); arr=arr.o[arr.k]; var i=+b.getAttribute('data-i'), act=b.getAttribute('data-act');
+    if(act==='add'){
+      var sec=SCHEMA.filter(function(s){ return s.k===b.getAttribute('data-p').split('.')[0]; })[0];
+      var f=sec.f.filter(function(x){ return x.k===b.getAttribute('data-p').split('.')[1]; })[0];
+      arr.push(JSON.parse(JSON.stringify(f.blank)));
+    }
+    if(act==='del'){ if(!confirm('Usunąć ten element?')) return; arr.splice(i,1); }
+    if(act==='up' && i>0){ arr.splice(i-1,0,arr.splice(i,1)[0]); }
+    if(act==='down' && i<arr.length-1){ arr.splice(i+1,0,arr.splice(i,1)[0]); }
+    render(); changed();
+  });
+
+  /* ── logowanie / ładowanie ── */
+  function start(json){
+    data=json; saved=JSON.stringify(data);
+    $('login').classList.add('hidden'); $('editor').classList.remove('hidden');
+    ['btnPreview','btnSave','btnOut'].forEach(function(id){ $(id).classList.remove('hidden'); });
+    $('demoNote').classList.toggle('hidden', !demo);
+    render(); changed();
+  }
+  function login(t, remember){
+    token=t; demo=false; $('loginErr').textContent=''; $('btnLogin').disabled=true; $('btnLogin').textContent='Łączę…';
+    gh('GET').then(function(j){
+      sha=j.sha; if(remember) localStorage.setItem(LS_TOKEN, t); else sessionStorage.setItem(LS_TOKEN, t);
+      start(JSON.parse(b64dec(j.content)));
+    }).catch(function(err){
+      localStorage.removeItem(LS_TOKEN); sessionStorage.removeItem(LS_TOKEN);
+      $('loginErr').textContent=err.message||'Nie udało się połączyć.';
+    }).then(function(){ $('btnLogin').disabled=false; $('btnLogin').textContent='Zaloguj'; });
+  }
+  $('btnLogin').onclick=function(){ var t=$('tok').value.trim(); if(!t){ $('loginErr').textContent='Wklej klucz dostępu.'; return; } login(t, $('remember').checked); };
+  $('tok').addEventListener('keydown', function(e){ if(e.key==='Enter') $('btnLogin').click(); });
+  $('btnDemo').onclick=function(){
+    demo=true;
+    fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(start)
+      .catch(function(){ $('loginErr').textContent='Nie udało się wczytać treści strony.'; });
+  };
+  $('btnOut').onclick=function(){
+    if(isDirty() && !confirm('Masz niezapisane zmiany. Na pewno wylogować?')) return;
+    localStorage.removeItem(LS_TOKEN); sessionStorage.removeItem(LS_TOKEN); location.reload();
+  };
+
+  /* ── podgląd / zapis ── */
+  $('btnPreview').onclick=function(){
+    try{ localStorage.setItem(LS_PREV, JSON.stringify(data)); }catch(e){ toast('Przeglądarka nie pozwala na podgląd.', true); return; }
+    window.open('index.html?podglad=1','dz_podglad');
+  };
+  $('btnSave').onclick=function(){
+    if(demo || !isDirty()) return;
+    var btn=$('btnSave'); btn.disabled=true; status('Zapisuję…');
+    var json=JSON.stringify(data,null,2)+'\n';
+    gh('PUT', { message:'Panel: aktualizacja treści strony', content:b64enc(json), sha:sha, branch:REPO.branch })
+      .then(function(j){ sha=j.content.sha; saved=JSON.stringify(data); changed(); toast('Zapisane. Zmiany będą widoczne na stronie za 1–2 minuty.'); })
+      .catch(function(err){ status('Błąd zapisu','err'); btn.disabled=false; toast(err.message, true); });
+  };
+  window.addEventListener('beforeunload', function(e){ if(data && !demo && isDirty()){ e.preventDefault(); e.returnValue=''; } });
+
+  var t0=localStorage.getItem(LS_TOKEN)||sessionStorage.getItem(LS_TOKEN);
+  if(t0){ $('tok').value=t0; login(t0, !!localStorage.getItem(LS_TOKEN)); }
+})();
+</script>
+</body>
+</html>

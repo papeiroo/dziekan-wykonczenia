@@ -1,0 +1,72 @@
+{
+  "kontakt": {
+    "telefon": "729 932 297"
+  },
+  "termin": {
+    "pokaz": true,
+    "tekst": "Najbliższy wolny termin: styczeń 2027"
+  },
+  "hero": {
+    "nadtytul": "Gdynia · Od 2018 roku",
+    "tytul": "Wykończenia\npod klucz",
+    "opis": "Daniel Dziekanowski i ekipa — kompleksowe wykończenia mieszkań i domów w Gdyni i okolicach, od projektu po odbiór kluczy. Terminowo, solidnie, z gwarancją."
+  },
+  "uslugi": {
+    "tytul": "Co robimy najlepiej",
+    "opis": "Kompleksowe remonty i wykończenia pod jeden dach. Zajmujemy się wszystkim — od demontażu po ostatni hak na wieszak.",
+    "karty": [
+      { "ikona": "🏠", "tytul": "Remont Pod Klucz", "opis": "Pełna realizacja od projektu do odbioru. Kompleksowo przygotowujemy i prowadzimy cały remont — Ty tylko otwierasz drzwi do gotowego wnętrza.", "plakietka": "" },
+      { "ikona": "🚿", "tytul": "Łazienki i kuchnie", "opis": "Kompleksowa metamorfoza. Glazura, armatura, zabudowy, instalacje — jeden wykonawca, jedna odpowiedzialność. Certyfikowany glazurnik Ceresit.", "plakietka": "Specjalizacja" },
+      { "ikona": "🎨", "tytul": "Malowanie i gładzie", "opis": "Gładzie maszynowe, tynki ozdobne, malowanie dekoracyjne. Idealne powierzchnie pod każdą aranżację wnętrza.", "plakietka": "" },
+      { "ikona": "🪵", "tytul": "Podłogi i glazura", "opis": "Płytki wielkoformatowe, panele, parkiet — cyklinowanie i lakierowanie. Precyzyjne wykończenie na każdym poziomie.", "plakietka": "" },
+      { "ikona": "🔧", "tytul": "Zabudowy GK", "opis": "Ściany działowe, sufity podwieszane, zabudowy meblowe z płyty GK. Funkcjonalne i estetyczne rozwiązania przestrzeni.", "plakietka": "" },
+      { "ikona": "⚡", "tytul": "Instalacje i inne", "opis": "Elektryka, hydraulika i wentylacja w ramach remontu. Wykonują je sprawdzeni fachowcy z uprawnieniami, w ramach jednego projektu.", "plakietka": "" },
+      { "ikona": "🖼️", "tytul": "Tapety i dekoracje", "opis": "Tapetowanie całych pomieszczeń i ścian akcentowych. Starannie dopasowane wzory i równe łączenia — detale, które nadają wnętrzu charakter.", "plakietka": "" },
+      { "ikona": "🔑", "tytul": "Mieszkania od dewelopera", "opis": "Wykończenie mieszkania ze stanu deweloperskiego do zamieszkania. Odbieramy surowe ściany, oddajemy gotowe klucze.", "plakietka": "" }
+    ]
+  },
+  "dlaczego": {
+    "tytul": "Wszystko na papierze,\nnie na słowo",
+    "opis": "Remont to duży wydatek, więc nasze obietnice dostajesz na piśmie. Bez niedomówień i niespodzianek po drodze.",
+    "glowne": [
+      { "ikona": "umowa", "tytul": "Umowa z ceną i terminem", "opis": "Przed startem podpisujemy umowę. Jest w niej zakres prac, cena i harmonogram — wiesz, ile zapłacisz i kiedy odbierzesz klucze.", "plakietka": "" },
+      { "ikona": "faktura", "tytul": "Faktura VAT", "opis": "Na każdą usługę wystawiamy fakturę. Przy remoncie mieszkania do 150 m² lub domu do 300 m² VAT wynosi zwykle 8%, a nie 23%.", "plakietka": "VAT 8%" },
+      { "ikona": "gwarancja", "tytul": "Pisemna gwarancja", "opis": "Na wykonane prace dostajesz gwarancję na piśmie. Jeśli coś będzie nie tak, wracamy i poprawiamy.", "plakietka": "" }
+    ],
+    "atuty": [
+      { "ikona": "etapy", "tytul": "Płatność etapami", "opis": "Płacisz za kolejne etapy prac, nie wszystko z góry." },
+      { "ikona": "oc", "tytul": "Ubezpieczenie OC", "opis": "Firma ma polisę OC na wypadek szkód podczas prac." },
+      { "ikona": "porzadek", "tytul": "Zabezpieczenie i sprzątanie", "opis": "Zabezpieczamy meble i podłogi, a po pracach sprzątamy." },
+      { "ikona": "materialy", "tytul": "Pomoc w doborze materiałów", "opis": "Doradzimy płytki, farby i armaturę, pomożemy je kupić." },
+      { "ikona": "wycena", "tytul": "Darmowa wycena na miejscu", "opis": "Przyjeżdżamy, mierzymy i wyceniamy bez opłat." },
+      { "ikona": "osoba", "tytul": "Jedna osoba od A do Z", "opis": "Daniel prowadzi remont od wyceny po odbiór kluczy." }
+    ]
+  },
+  "dbamy": {
+    "pokaz": true,
+    "tytul": "Jak dbamy\no Twój remont",
+    "opis": "Kilka rzeczy, które robimy przy każdym zleceniu, choć nikt tego od nas nie wymaga.",
+    "punkty": [
+      { "ikona": "aparat", "tytul": "Zdjęcia z postępu prac", "opis": "Co kilka dni wysyłamy zdjęcia z budowy na WhatsAppie lub Messengerze. Widzisz postęp, nawet jeśli nie możesz przyjechać." },
+      { "ikona": "zegar", "tytul": "Kosztorys w 24 godziny", "opis": "Po wizji lokalnej w ciągu doby dostajesz szczegółowy kosztorys na piśmie." },
+      { "ikona": "lista", "tytul": "Odbiór z listą kontrolną", "opis": "Przed oddaniem kluczy razem sprawdzamy fugi, silikony, spadki, drzwi i armaturę — punkt po punkcie." },
+      { "ikona": "certyfikat", "tytul": "Certyfikowany glazurnik", "opis": "Ukończone szkolenia Ceresit „Solidny Glazurnik” i „Sprytny Glazurnik” — hydroizolacja i płytki zgodnie z systemem." }
+    ]
+  },
+  "proces": {
+    "tytul": "Prosty proces\nod telefonu do kluczy",
+    "kroki": [
+      { "tytul": "Kontakt", "opis": "Zadzwoń lub wyślij formularz — odpowiadamy max w 2h" },
+      { "tytul": "Wizja lokalna", "opis": "Bezpłatny przyjazd, pomiar, ocena zakresu prac" },
+      { "tytul": "Kosztorys", "opis": "Szczegółowa wycena na piśmie w 24 godziny" },
+      { "tytul": "Realizacja", "opis": "Ekipa na miejscu punktualnie, praca według harmonogramu" },
+      { "tytul": "Odbiór", "opis": "Wspólny odbiór, gwarancja pisemna — klucze w Twoich rękach" }
+    ]
+  },
+  "opinie": {
+    "pokaz": true,
+    "tytul": "Co mówią klienci",
+    "link_google": "",
+    "lista": []
+  }
+}

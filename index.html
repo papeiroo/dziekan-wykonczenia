@@ -571,6 +571,29 @@
   .trust-item p { font-size:14px; line-height:1.7; opacity:.55; }
   @media(max-width:1100px){ .trust-main { grid-template-columns:1fr; } .trust-mini { grid-template-columns:1fr 1fr; } }
   @media(max-width:680px){ .trust-mini { grid-template-columns:1fr; } .trust-card { padding:40px 26px 36px; } }
+
+  /* ══════════════ TREŚCI Z PANELU ══════════════ */
+  .hero-termin { display:inline-flex; align-items:center; gap:10px; margin:-14px 0 30px; padding:9px 16px;
+    border:1px solid rgba(200,168,75,.45); background:rgba(13,13,13,.55); color:var(--gold);
+    font-size:13px; letter-spacing:.5px; font-weight:600; }
+  .ht-dot { width:8px; height:8px; border-radius:50%; background:#5fd27a; box-shadow:0 0 0 0 rgba(95,210,122,.6); animation:htp 2s infinite; flex-shrink:0; }
+  @keyframes htp { 0%{box-shadow:0 0 0 0 rgba(95,210,122,.55)} 70%{box-shadow:0 0 0 9px rgba(95,210,122,0)} 100%{box-shadow:0 0 0 0 rgba(95,210,122,0)} }
+  .svc-badge { position:absolute; top:24px; right:24px; background:var(--gold); color:var(--black); font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; padding:5px 10px; }
+  #dbamy { background:var(--b2); }
+  .care-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:24px; }
+  .care-item { padding:34px 28px; border-top:2px solid var(--gold); background:var(--b1); }
+  .care-item h3 { font-family:'Playfair Display',serif; font-size:19px; margin:20px 0 10px; }
+  .care-item p { font-size:14.5px; line-height:1.75; opacity:.6; }
+  .rev-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  .rev-card { border:1px solid var(--border); padding:32px 30px; background:var(--b2); display:flex; flex-direction:column; gap:16px; }
+  .rev-stars { color:var(--gold); letter-spacing:3px; font-size:15px; }
+  .rev-text { font-family:'Playfair Display',serif; font-style:italic; font-size:16px; line-height:1.7; opacity:.85; flex:1; }
+  .rev-who { font-size:12px; letter-spacing:2px; text-transform:uppercase; opacity:.55; }
+  .rev-cta { text-align:center; margin-top:40px; }
+  .rev-cta:empty { display:none; }
+  [data-hidden] { display:none !important; }
+  @media(max-width:1100px){ .care-grid { grid-template-columns:1fr 1fr; } .rev-grid { grid-template-columns:1fr; } }
+  @media(max-width:680px){ .care-grid { grid-template-columns:1fr; } .hero-termin { font-size:12px; margin-top:-6px; } }
   /* ══════════════ FLOAT PHONE ══════════════ */
   .float-btn {
     position:fixed; bottom:68px; right:28px; z-index:998;
@@ -802,12 +825,10 @@
   <div class="hero-grain"></div>
   <div class="hero-rule"></div>
   <div class="hero-content">
-    <div class="hero-eyebrow">Gdynia · Od 2018 roku</div>
-    <h1>Wykończenia<br>pod klucz</h1>
-    <p class="hero-sub">
-      Daniel Dziekanowski i ekipa — kompleksowe wykończenia mieszkań i domów
-      w Gdyni i okolicach, od projektu po odbiór kluczy. Terminowo, solidnie, z gwarancją.
-    </p>
+    <div class="hero-eyebrow" data-c="hero.nadtytul">Gdynia · Od 2018 roku</div>
+    <h1 data-c="hero.tytul">Wykończenia<br>pod klucz</h1>
+    <p class="hero-sub" data-c="hero.opis">Daniel Dziekanowski i ekipa — kompleksowe wykończenia mieszkań i domów w Gdyni i okolicach, od projektu po odbiór kluczy. Terminowo, solidnie, z gwarancją.</p>
+    <div class="hero-termin" data-show="termin.pokaz"><span class="ht-dot"></span><span data-c="termin.tekst">Najbliższy wolny termin: styczeń 2027</span></div>
     <div class="hero-btns">
       <a href="#wycena" class="btn-gold">Bezpłatna wycena</a>
       <a href="tel:+48729932297" class="btn-ghost">📞 729 932 297</a>
@@ -893,63 +914,11 @@
   <div class="svc-head">
     <div>
       <div class="eyebrow rv">Zakres usług</div>
-      <h2 class="rv d1">Co robimy najlepiej</h2>
+      <h2 class="rv d1" data-c="uslugi.tytul">Co robimy najlepiej</h2>
     </div>
-    <p class="desc rv d2">
-      Kompleksowe remonty i wykończenia pod jeden dach. 
-      Zajmujemy się wszystkim — od demontażu po ostatni hak na wieszak.
-    </p>
+    <p class="desc rv d2" data-c="uslugi.opis">Kompleksowe remonty i wykończenia pod jeden dach. Zajmujemy się wszystkim — od demontażu po ostatni hak na wieszak.</p>
   </div>
-  <div class="svc-grid">
-    <div class="svc-card rv">
-      <div class="svc-num">01</div>
-      <span class="svc-icon">🏠</span>
-      <h3>Remont Pod Klucz</h3>
-      <p>Pełna realizacja od projektu do odbioru. Kompleksowo przygotowujemy i prowadzimy cały remont — Ty tylko otwierasz drzwi do gotowego wnętrza.</p>
-    </div>
-    <div class="svc-card rv d1">
-      <div class="svc-num">02</div>
-      <span class="svc-icon">🚿</span>
-      <h3>Łazienki i kuchnie</h3>
-      <p>Kompleksowa metamorfoza. Glazura, armatura, zabudowy, instalacje — jeden wykonawca, jedna odpowiedzialność.</p>
-    </div>
-    <div class="svc-card rv d2">
-      <div class="svc-num">03</div>
-      <span class="svc-icon">🎨</span>
-      <h3>Malowanie i gładzie</h3>
-      <p>Gładzie maszynowe, tynki ozdobne, malowanie dekoracyjne. Idealne powierzchnie pod każdą aranżację wnętrza.</p>
-    </div>
-    <div class="svc-card rv d1">
-      <div class="svc-num">04</div>
-      <span class="svc-icon">🪵</span>
-      <h3>Podłogi i glazura</h3>
-      <p>Płytki wielkoformatowe, panele, parkiet — cyklinowanie i lakierowanie. Precyzyjne wykończenie na każdym poziomie.</p>
-    </div>
-    <div class="svc-card rv d2">
-      <div class="svc-num">05</div>
-      <span class="svc-icon">🔧</span>
-      <h3>Zabudowy GK</h3>
-      <p>Ściany działowe, sufity podwieszane, zabudowy meblowe z płyty GK. Funkcjonalne i estetyczne rozwiązania przestrzeni.</p>
-    </div>
-    <div class="svc-card rv d3">
-      <div class="svc-num">06</div>
-      <span class="svc-icon">⚡</span>
-      <h3>Instalacje i inne</h3>
-      <p>Elektryka, hydraulika i wentylacja w ramach remontu. Wykonują je sprawdzeni fachowcy z uprawnieniami, w ramach jednego projektu.</p>
-    </div>
-    <div class="svc-card rv d1">
-      <div class="svc-num">07</div>
-      <span class="svc-icon">🖼️</span>
-      <h3>Tapety i dekoracje</h3>
-      <p>Tapetowanie całych pomieszczeń i ścian akcentowych. Starannie dopasowane wzory i równe łączenia — detale, które nadają wnętrzu charakter.</p>
-    </div>
-    <div class="svc-card rv d2">
-      <div class="svc-num">08</div>
-      <span class="svc-icon">🔑</span>
-      <h3>Mieszkania od dewelopera</h3>
-      <p>Wykończenie mieszkania ze stanu deweloperskiego do zamieszkania. Odbieramy surowe ściany, oddajemy gotowe klucze.</p>
-    </div>
-  </div>
+  <div class="svc-grid" data-r="uslugi"><!--R--><div class="svc-card rv"><div class="svc-num">01</div><span class="svc-icon">🏠</span><h3>Remont Pod Klucz</h3><p>Pełna realizacja od projektu do odbioru. Kompleksowo przygotowujemy i prowadzimy cały remont — Ty tylko otwierasz drzwi do gotowego wnętrza.</p></div><div class="svc-card rv d1"><span class="svc-badge">Specjalizacja</span><div class="svc-num">02</div><span class="svc-icon">🚿</span><h3>Łazienki i kuchnie</h3><p>Kompleksowa metamorfoza. Glazura, armatura, zabudowy, instalacje — jeden wykonawca, jedna odpowiedzialność. Certyfikowany glazurnik Ceresit.</p></div><div class="svc-card rv d2"><div class="svc-num">03</div><span class="svc-icon">🎨</span><h3>Malowanie i gładzie</h3><p>Gładzie maszynowe, tynki ozdobne, malowanie dekoracyjne. Idealne powierzchnie pod każdą aranżację wnętrza.</p></div><div class="svc-card rv"><div class="svc-num">04</div><span class="svc-icon">🪵</span><h3>Podłogi i glazura</h3><p>Płytki wielkoformatowe, panele, parkiet — cyklinowanie i lakierowanie. Precyzyjne wykończenie na każdym poziomie.</p></div><div class="svc-card rv d1"><div class="svc-num">05</div><span class="svc-icon">🔧</span><h3>Zabudowy GK</h3><p>Ściany działowe, sufity podwieszane, zabudowy meblowe z płyty GK. Funkcjonalne i estetyczne rozwiązania przestrzeni.</p></div><div class="svc-card rv d2"><div class="svc-num">06</div><span class="svc-icon">⚡</span><h3>Instalacje i inne</h3><p>Elektryka, hydraulika i wentylacja w ramach remontu. Wykonują je sprawdzeni fachowcy z uprawnieniami, w ramach jednego projektu.</p></div><div class="svc-card rv"><div class="svc-num">07</div><span class="svc-icon">🖼️</span><h3>Tapety i dekoracje</h3><p>Tapetowanie całych pomieszczeń i ścian akcentowych. Starannie dopasowane wzory i równe łączenia — detale, które nadają wnętrzu charakter.</p></div><div class="svc-card rv d1"><div class="svc-num">08</div><span class="svc-icon">🔑</span><h3>Mieszkania od dewelopera</h3><p>Wykończenie mieszkania ze stanu deweloperskiego do zamieszkania. Odbieramy surowe ściany, oddajemy gotowe klucze.</p></div><!--/R--></div>
 </section>
 
 <!-- ══ BEFORE / AFTER ══ -->
@@ -1125,87 +1094,40 @@
 <section id="dlaczego">
   <div class="trust-head">
     <div class="eyebrow rv" style="justify-content:center">Dlaczego my</div>
-    <h2 class="rv d1">Wszystko na papierze,<br>nie na słowo</h2>
-    <p class="desc rv d2">Remont to duży wydatek, więc nasze obietnice dostajesz na piśmie. Bez niedomówień i niespodzianek po drodze.</p>
+    <h2 class="rv d1" data-c="dlaczego.tytul">Wszystko na papierze,<br>nie na słowo</h2>
+    <p class="desc rv d2" data-c="dlaczego.opis">Remont to duży wydatek, więc nasze obietnice dostajesz na piśmie. Bez niedomówień i niespodzianek po drodze.</p>
   </div>
-  <div class="trust-main">
-    <div class="trust-card rv d1">
-      <div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>
-      <h3>Umowa z ceną i terminem</h3>
-      <p>Przed startem podpisujemy umowę. Jest w niej zakres prac, cena i harmonogram — wiesz, ile zapłacisz i kiedy odbierzesz klucze.</p>
-    </div>
-    <div class="trust-card rv d2">
-      <span class="trust-badge">VAT 8%</span><div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
-      <h3>Faktura VAT</h3>
-      <p>Na każdą usługę wystawiamy fakturę. Przy remoncie mieszkania do 150 m² lub domu do 300 m² VAT wynosi zwykle 8%, a nie 23%.</p>
-    </div>
-    <div class="trust-card rv d3">
-      <div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
-      <h3>Pisemna gwarancja</h3>
-      <p>Na wykonane prace dostajesz gwarancję na piśmie. Jeśli coś będzie nie tak, wracamy i poprawiamy.</p>
-    </div>
+  <div class="trust-main" data-r="glowne"><!--R--><div class="trust-card rv d1"><div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"></path><path d="M14 3v5h5"></path><path d="M9 13h6M9 17h4"></path></svg></div><h3>Umowa z ceną i terminem</h3><p>Przed startem podpisujemy umowę. Jest w niej zakres prac, cena i harmonogram — wiesz, ile zapłacisz i kiedy odbierzesz klucze.</p></div><div class="trust-card rv d2"><span class="trust-badge">VAT 8%</span><div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"></path><path d="M9 8h6M9 12h6M9 16h3"></path></svg></div><h3>Faktura VAT</h3><p>Na każdą usługę wystawiamy fakturę. Przy remoncie mieszkania do 150 m² lub domu do 300 m² VAT wynosi zwykle 8%, a nie 23%.</p></div><div class="trust-card rv d3"><div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg></div><h3>Pisemna gwarancja</h3><p>Na wykonane prace dostajesz gwarancję na piśmie. Jeśli coś będzie nie tak, wracamy i poprawiamy.</p></div><!--/R--></div>
+  <div class="trust-mini" data-r="atuty"><!--R--><div class="trust-item rv d1"><div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4v-5h4v-5h4V5h4"></path></svg></div><div><h4>Płatność etapami</h4><p>Płacisz za kolejne etapy prac, nie wszystko z góry.</p></div></div><div class="trust-item rv d2"><div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z"></path><path d="M12 12v6a2 2 0 0 0 4 0"></path></svg></div><div><h4>Ubezpieczenie OC</h4><p>Firma ma polisę OC na wypadek szkód podczas prac.</p></div></div><div class="trust-item rv d3"><div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"></path><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"></path></svg></div><div><h4>Zabezpieczenie i sprzątanie</h4><p>Zabezpieczamy meble i podłogi, a po pracach sprzątamy.</p></div></div><div class="trust-item rv d1"><div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"></rect><rect x="14" y="3" width="7" height="7" rx="1"></rect><rect x="3" y="14" width="7" height="7" rx="1"></rect><rect x="14" y="14" width="7" height="7" rx="1"></rect></svg></div><div><h4>Pomoc w doborze materiałów</h4><p>Doradzimy płytki, farby i armaturę, pomożemy je kupić.</p></div></div><div class="trust-item rv d2"><div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></div><div><h4>Darmowa wycena na miejscu</h4><p>Przyjeżdżamy, mierzymy i wyceniamy bez opłat.</p></div></div><div class="trust-item rv d3"><div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg></div><div><h4>Jedna osoba od A do Z</h4><p>Daniel prowadzi remont od wyceny po odbiór kluczy.</p></div></div><!--/R--></div>
+</section>
+
+<!-- ══ JAK DBAMY ══ -->
+<section id="dbamy" data-show="dbamy.pokaz">
+  <div class="trust-head">
+    <div class="eyebrow rv" style="justify-content:center">Standard Dziekan</div>
+    <h2 class="rv d1" data-c="dbamy.tytul">Jak dbamy<br>o Twój remont</h2>
+    <p class="desc rv d2" data-c="dbamy.opis">Kilka rzeczy, które robimy przy każdym zleceniu, choć nikt tego od nas nie wymaga.</p>
   </div>
-  <div class="trust-mini">
-    <div class="trust-item rv d1">
-      <div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4v-5h4v-5h4V5h4"/></svg></div>
-      <div><h4>Płatność etapami</h4><p>Płacisz za kolejne etapy prac, nie wszystko z góry.</p></div>
-    </div>
-    <div class="trust-item rv d2">
-      <div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 3v0"/></svg></div>
-      <div><h4>Ubezpieczenie OC</h4><p>Firma ma polisę OC na wypadek szkód podczas prac.</p></div>
-    </div>
-    <div class="trust-item rv d3">
-      <div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
-      <div><h4>Zabezpieczenie i sprzątanie</h4><p>Zabezpieczamy meble i podłogi, a po pracach sprzątamy.</p></div>
-    </div>
-    <div class="trust-item rv d1">
-      <div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
-      <div><h4>Pomoc w doborze materiałów</h4><p>Doradzimy płytki, farby i armaturę, pomożemy je kupić.</p></div>
-    </div>
-    <div class="trust-item rv d2">
-      <div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
-      <div><h4>Darmowa wycena na miejscu</h4><p>Przyjeżdżamy, mierzymy i wyceniamy bez opłat.</p></div>
-    </div>
-    <div class="trust-item rv d3">
-      <div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
-      <div><h4>Jedna osoba od A do Z</h4><p>Daniel prowadzi remont od wyceny po odbiór kluczy.</p></div>
-    </div>
-  </div>
+  <div class="care-grid" data-r="punkty"><!--R--><div class="care-item rv d1"><div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"></path><circle cx="12" cy="13.5" r="3.5"></circle></svg></div><h3>Zdjęcia z postępu prac</h3><p>Co kilka dni wysyłamy zdjęcia z budowy na WhatsAppie lub Messengerze. Widzisz postęp, nawet jeśli nie możesz przyjechać.</p></div><div class="care-item rv d2"><div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></div><h3>Kosztorys w 24 godziny</h3><p>Po wizji lokalnej w ciągu doby dostajesz szczegółowy kosztorys na piśmie.</p></div><div class="care-item rv d3"><div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6v3H9z"></path><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"></path><path d="M8.5 12l1.5 1.5 3-3M8.5 17h7"></path></svg></div><h3>Odbiór z listą kontrolną</h3><p>Przed oddaniem kluczy razem sprawdzamy fugi, silikony, spadki, drzwi i armaturę — punkt po punkcie.</p></div><div class="care-item rv d4"><div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"></circle><path d="M9 13.5L8 21l4-2 4 2-1-7.5"></path></svg></div><h3>Certyfikowany glazurnik</h3><p>Ukończone szkolenia Ceresit „Solidny Glazurnik” i „Sprytny Glazurnik” — hydroizolacja i płytki zgodnie z systemem.</p></div><!--/R--></div>
 </section>
 
 <!-- ══ PROCES ══ -->
 <section id="proces">
   <div style="text-align:center">
     <div class="eyebrow rv" style="justify-content:center">Jak działamy</div>
-    <h2 class="rv d1" style="text-align:center">Prosty proces<br>od telefonu do kluczy</h2>
+    <h2 class="rv d1" style="text-align:center" data-c="proces.tytul">Prosty proces<br>od telefonu do kluczy</h2>
   </div>
-  <div class="steps">
-    <div class="step rv">
-      <div class="step-c">1</div>
-      <h4>Kontakt</h4>
-      <p>Zadzwoń lub wyślij formularz — odpowiadamy max w 2h</p>
-    </div>
-    <div class="step rv d1">
-      <div class="step-c">2</div>
-      <h4>Wizja lokalna</h4>
-      <p>Bezpłatny przyjazd, pomiar, ocena zakresu prac</p>
-    </div>
-    <div class="step rv d2">
-      <div class="step-c">3</div>
-      <h4>Kosztorys</h4>
-      <p>Szczegółowa wycena na piśmie w 24 godziny</p>
-    </div>
-    <div class="step rv d3">
-      <div class="step-c">4</div>
-      <h4>Realizacja</h4>
-      <p>Ekipa na miejscu punktualnie, praca według harmonogramu</p>
-    </div>
-    <div class="step rv d4">
-      <div class="step-c">5</div>
-      <h4>Odbiór</h4>
-      <p>Wspólny odbiór, gwarancja pisemna — klucze w Twoich rękach</p>
-    </div>
+  <div class="steps" data-r="kroki"><!--R--><div class="step rv"><div class="step-c">1</div><h4>Kontakt</h4><p>Zadzwoń lub wyślij formularz — odpowiadamy max w 2h</p></div><div class="step rv d1"><div class="step-c">2</div><h4>Wizja lokalna</h4><p>Bezpłatny przyjazd, pomiar, ocena zakresu prac</p></div><div class="step rv d2"><div class="step-c">3</div><h4>Kosztorys</h4><p>Szczegółowa wycena na piśmie w 24 godziny</p></div><div class="step rv d3"><div class="step-c">4</div><h4>Realizacja</h4><p>Ekipa na miejscu punktualnie, praca według harmonogramu</p></div><div class="step rv d4"><div class="step-c">5</div><h4>Odbiór</h4><p>Wspólny odbiór, gwarancja pisemna — klucze w Twoich rękach</p></div><!--/R--></div>
+</section>
+
+<!-- ══ OPINIE ══ -->
+<section id="opinie" data-show="opinie.pokaz" data-hidden>
+  <div class="trust-head">
+    <div class="eyebrow rv" style="justify-content:center">Opinie</div>
+    <h2 class="rv d1" data-c="opinie.tytul">Co mówią klienci</h2>
   </div>
+  <div class="rev-grid" data-r="opinie"><!--R--><!--/R--></div>
+  <div class="rev-cta" data-r="opinie_cta"><!--R--><!--/R--></div>
 </section>
 
 <!-- ══ KONTAKT ══ -->
@@ -1382,12 +1304,13 @@ function submitForm(btn){
   const text = lines.join('\n');
   const msg = document.getElementById('form-msg');
   const mobile = matchMedia('(pointer:coarse)').matches;
+  const T = window.SITE_TEL || {raw:'+48729932297', txt:'729 932 297'};
   msg.innerHTML = mobile
-    ? 'Otwieram SMS z Twoim zapytaniem — wystarczy kliknąć „Wyślij”. Jeśli się nie otworzył, zadzwoń: <a href="tel:+48729932297">729 932 297</a>.'
-    : 'Wyślij to zapytanie SMS-em lub zadzwoń: <a href="tel:+48729932297">729 932 297</a>. Możesz też napisać na <a href="https://www.facebook.com/profile.php?id=100037191267269" target="_blank" rel="noopener">Messengerze</a>.<pre></pre>';
+    ? 'Otwieram SMS z Twoim zapytaniem — wystarczy kliknąć „Wyślij”. Jeśli się nie otworzył, zadzwoń: <a href="tel:'+T.raw+'">'+T.txt+'</a>.'
+    : 'Wyślij to zapytanie SMS-em lub zadzwoń: <a href="tel:'+T.raw+'">'+T.txt+'</a>. Możesz też napisać na <a href="https://www.facebook.com/profile.php?id=100037191267269" target="_blank" rel="noopener">Messengerze</a>.<pre></pre>';
   const pre = msg.querySelector('pre'); if(pre) pre.textContent = text;
   msg.classList.add('on');
-  if(mobile) location.href = 'sms:+48729932297?&body=' + encodeURIComponent(text);
+  if(mobile) location.href = 'sms:'+T.raw+'?&body=' + encodeURIComponent(text);
 }
 
 
@@ -1558,6 +1481,65 @@ function submitForm(btn){
   function upd(){ t.classList.toggle('show', window.scrollY > 500); }
   window.addEventListener('scroll', upd, {passive:true}); upd();
   t.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+})();
+</script>
+<script>
+/* ══ Treści z panelu (content.json) ══ */
+(function(){
+  var ICONS = {
+    umowa:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>',
+    faktura:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+    gwarancja:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    etapy:'<path d="M4 20h4v-5h4v-5h4V5h4"/>',
+    oc:'<path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/>',
+    porzadek:'<path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+    materialy:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+    wycena:'<path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    osoba:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',
+    aparat:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',
+    zegar:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    lista:'<path d="M9 4h6v3H9z"/><path d="M8 5H6a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1h-2"/><path d="M8.5 12l1.5 1.5 3-3M8.5 17h7"/>',
+    certyfikat:'<circle cx="12" cy="9" r="5"/><path d="M9 13.5L8 21l4-2 4 2-1-7.5"/>',
+    klucz:'<circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3M15 12v2"/>',
+    dom:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+    telefon:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    serce:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>'
+  };
+  function esc(t){ return String(t==null?'':t).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function br(t){ return esc(t).replace(/\n/g,'<br>'); }
+  function icon(k){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(ICONS[k]||ICONS.klucz)+'</svg>'; }
+  function get(o,p){ return p.split('.').reduce(function(a,k){return a==null?a:a[k];},o); }
+  function d(i,n){ return ' d'+((i%(n||3))+1); }
+  var R = {
+    uslugi:function(c){ return (c.uslugi.karty||[]).map(function(k,i){ return '<div class="svc-card rv'+(i%3?d(i-1):'')+'">'+(k.plakietka?'<span class="svc-badge">'+esc(k.plakietka)+'</span>':'')+'<div class="svc-num">'+String(i+1).padStart(2,'0')+'</div><span class="svc-icon">'+esc(k.ikona)+'</span><h3>'+esc(k.tytul)+'</h3><p>'+br(k.opis)+'</p></div>'; }).join(''); },
+    glowne:function(c){ return (c.dlaczego.glowne||[]).map(function(k,i){ return '<div class="trust-card rv'+d(i)+'">'+(k.plakietka?'<span class="trust-badge">'+esc(k.plakietka)+'</span>':'')+'<div class="trust-ic">'+icon(k.ikona)+'</div><h3>'+esc(k.tytul)+'</h3><p>'+br(k.opis)+'</p></div>'; }).join(''); },
+    atuty:function(c){ return (c.dlaczego.atuty||[]).map(function(k,i){ return '<div class="trust-item rv'+d(i)+'"><div class="trust-ic sm">'+icon(k.ikona)+'</div><div><h4>'+esc(k.tytul)+'</h4><p>'+br(k.opis)+'</p></div></div>'; }).join(''); },
+    punkty:function(c){ return (c.dbamy.punkty||[]).map(function(k,i){ return '<div class="care-item rv'+d(i,4)+'"><div class="trust-ic">'+icon(k.ikona)+'</div><h3>'+esc(k.tytul)+'</h3><p>'+br(k.opis)+'</p></div>'; }).join(''); },
+    kroki:function(c){ return (c.proces.kroki||[]).map(function(k,i){ return '<div class="step rv'+(i?d(i-1,4):'')+'"><div class="step-c">'+(i+1)+'</div><h4>'+esc(k.tytul)+'</h4><p>'+br(k.opis)+'</p></div>'; }).join(''); },
+    opinie:function(c){ return (c.opinie.lista||[]).map(function(k,i){ var n=Math.max(0,Math.min(5,parseInt(k.gwiazdki||5,10))); return '<figure class="rev-card rv'+d(i)+'"><div class="rev-stars" aria-label="'+n+' na 5">'+'★'.repeat(n)+'</div><blockquote class="rev-text">„'+br(k.tekst)+'”</blockquote><figcaption class="rev-who">'+esc(k.imie)+(k.zrodlo?' · '+esc(k.zrodlo):'')+'</figcaption></figure>'; }).join(''); },
+    opinie_cta:function(c){ var l=c.opinie.link_google; return /^https?:\/\//.test(l||'')?'<a class="btn-outline" href="'+esc(l)+'" target="_blank" rel="noopener">'+((c.opinie.lista||[]).length?'Zobacz wszystkie opinie w Google':'Byłeś naszym klientem? Zostaw opinię w Google')+' &rarr;</a>':''; }
+  };
+  function apply(c){
+    document.querySelectorAll('[data-c]').forEach(function(el){ var v=get(c,el.getAttribute('data-c')); if(v!=null) el.innerHTML=br(v); });
+    document.querySelectorAll('[data-r]').forEach(function(el){ var f=R[el.getAttribute('data-r')]; if(!f) return; el.innerHTML='<!--R-->'+f(c)+'<!--/R-->'; if(typeof obs!=='undefined') el.querySelectorAll('.rv').forEach(function(x){obs.observe(x);}); });
+    document.querySelectorAll('[data-show]').forEach(function(el){ var v=get(c,el.getAttribute('data-show')); if(v===false) el.setAttribute('data-hidden',''); else el.removeAttribute('data-hidden'); });
+    var op=document.getElementById('opinie');
+    if(op && !(c.opinie.lista||[]).length && !/^https?:\/\//.test(c.opinie.link_google||'')) op.setAttribute('data-hidden','');
+    var tel=String(get(c,'kontakt.telefon')||'').trim();
+    if(tel){
+      var raw='+48'+tel.replace(/\D/g,'').replace(/^48(?=\d{9}$)/,'');
+      window.SITE_TEL={raw:raw,txt:tel};
+      document.querySelectorAll('a[href^="tel:"]').forEach(function(a){ a.href='tel:'+raw; });
+      var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT),n;
+      while((n=w.nextNode())){ if(n.nodeValue.indexOf('729 932 297')>-1) n.nodeValue=n.nodeValue.split('729 932 297').join(tel); }
+      document.querySelectorAll('[title*="729 932 297"],[aria-label*="729 932 297"]').forEach(function(a){ ['title','aria-label'].forEach(function(t){ var v=a.getAttribute(t); if(v) a.setAttribute(t,v.split('729 932 297').join(tel)); }); });
+    }
+  }
+  window.__applyContent=apply;
+  var prev=null;
+  if(/[?&]podglad=1/.test(location.search)){ try{ prev=JSON.parse(localStorage.getItem('dz_podglad')||'null'); }catch(e){} }
+  if(prev){ apply(prev); return; }
+  fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(apply).catch(function(){});
 })();
 </script>
 </body>

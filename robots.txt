@@ -1,4 +1,5 @@
 User-agent: *
+Disallow: /admin.html
 Allow: /
 
 Sitemap: https://papeiroo.github.io/dziekan-wykonczenia/sitemap.xml
