@@ -547,6 +547,30 @@
     font-size:11px; opacity:.35; letter-spacing:.5px;
   }
 
+
+  /* ══════════════ DLACZEGO MY / TRUST ══════════════ */
+  .trust-head { text-align:center; max-width:640px; margin:0 auto 60px; }
+  .trust-head h2 { text-align:center; }
+  .trust-head .desc { margin:18px auto 0; opacity:.6; line-height:1.8; font-size:16px; }
+  .trust-main { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:var(--border); border:1px solid var(--border); }
+  .trust-card { position:relative; background:var(--b2); padding:48px 38px 44px; transition:background .3s; }
+  .trust-card::after { content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--gold); transition:width .4s; }
+  .trust-card:hover { background:var(--b3); }
+  .trust-card:hover::after { width:100%; }
+  .trust-card h3 { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; margin:22px 0 12px; }
+  .trust-card p { font-size:15px; line-height:1.8; opacity:.6; }
+  .trust-ic { width:54px; height:54px; border:1px solid var(--gold); border-radius:50%; display:flex; align-items:center; justify-content:center; color:var(--gold); }
+  .trust-ic svg { width:26px; height:26px; }
+  .trust-ic.sm { width:44px; height:44px; flex-shrink:0; }
+  .trust-ic.sm svg { width:20px; height:20px; }
+  .trust-badge { position:absolute; top:26px; right:26px; background:var(--gold); color:var(--black); font-size:11px; font-weight:700; letter-spacing:1.5px; padding:6px 12px; }
+  .trust-mini { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px; }
+  .trust-item { display:flex; gap:18px; align-items:flex-start; padding:24px 26px; border:1px solid var(--border); transition:border-color .3s; }
+  .trust-item:hover { border-color:var(--gold); }
+  .trust-item h4 { font-family:'Playfair Display',serif; font-size:16px; margin:2px 0 6px; }
+  .trust-item p { font-size:14px; line-height:1.7; opacity:.55; }
+  @media(max-width:1100px){ .trust-main { grid-template-columns:1fr; } .trust-mini { grid-template-columns:1fr 1fr; } }
+  @media(max-width:680px){ .trust-mini { grid-template-columns:1fr; } .trust-card { padding:40px 26px 36px; } }
   /* ══════════════ FLOAT PHONE ══════════════ */
   .float-btn {
     position:fixed; bottom:68px; right:28px; z-index:998;
@@ -1099,58 +1123,52 @@
 
 <!-- ══ DLACZEGO MY ══ -->
 <section id="dlaczego">
-  <div style="text-align:center; margin-bottom:8px">
+  <div class="trust-head">
     <div class="eyebrow rv" style="justify-content:center">Dlaczego my</div>
-    <h2 class="rv d1" style="text-align:center">Jedna ekipa,<br>pełna odpowiedzialność</h2>
+    <h2 class="rv d1">Wszystko na papierze,<br>nie na słowo</h2>
+    <p class="desc rv d2">Remont to duży wydatek, więc nasze obietnice dostajesz na piśmie. Bez niedomówień i niespodzianek po drodze.</p>
   </div>
-  <div class="why-wrap">
-    <div class="why-nums rv d2">
-      <div class="num-card">
-        <div class="num-n">2018</div>
-        <h3>Na rynku od</h3>
-        <p>Ponad 8 lat wykończeń mieszkań i domów w Gdyni i okolicach</p>
-      </div>
-      <div class="num-card">
-        <div class="num-n">1</div>
-        <h3>Kontakt od A do Z</h3>
-        <p>Jedna osoba prowadzi Twój remont — od wyceny po odbiór kluczy</p>
-      </div>
-
-      <div class="num-card">
-        <div class="num-n">2<span class="num-u">h</span></div>
-        <h3>Czas reakcji</h3>
-        <p>Odpowiadamy na zapytania w ciągu 2 godzin roboczych</p>
-      </div>
+  <div class="trust-main">
+    <div class="trust-card rv d1">
+      <div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg></div>
+      <h3>Umowa z ceną i terminem</h3>
+      <p>Przed startem podpisujemy umowę. Jest w niej zakres prac, cena i harmonogram — wiesz, ile zapłacisz i kiedy odbierzesz klucze.</p>
     </div>
-    <div class="why-points rv d3">
-      <div class="why-pt">
-        <div class="why-pt-icon">🏆</div>
-        <div>
-          <h4>Termin zapisany w umowie</h4>
-          <p>Przed startem ustalamy harmonogram i wpisujemy go do umowy. Wiesz, kiedy co będzie gotowe.</p>
-        </div>
-      </div>
-      <div class="why-pt">
-        <div class="why-pt-icon">💎</div>
-        <div>
-          <h4>Jeden kontakt do wszystkiego</h4>
-          <p>Nie musisz szukać kilku ekip. Glazura, gładzie, zabudowy, instalacje — wszystko robimy w jednym zleceniu.</p>
-        </div>
-      </div>
-      <div class="why-pt">
-        <div class="why-pt-icon">📋</div>
-        <div>
-          <h4>Przejrzysty kosztorys</h4>
-          <p>Szczegółowa wycena przed startem. Bez niespodzianek i dodatkowych faktur w trakcie robót.</p>
-        </div>
-      </div>
-      <div class="why-pt">
-        <div class="why-pt-icon">🧹</div>
-        <div>
-          <h4>Porządek przez cały czas</h4>
-          <p>Sprzątamy na bieżąco. Po zakończeniu prac mieszkanie jest gotowe do odbioru.</p>
-        </div>
-      </div>
+    <div class="trust-card rv d2">
+      <span class="trust-badge">VAT 8%</span><div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></div>
+      <h3>Faktura VAT</h3>
+      <p>Na każdą usługę wystawiamy fakturę. Przy remoncie mieszkania do 150 m² lub domu do 300 m² VAT wynosi zwykle 8%, a nie 23%.</p>
+    </div>
+    <div class="trust-card rv d3">
+      <div class="trust-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+      <h3>Pisemna gwarancja</h3>
+      <p>Na wykonane prace dostajesz gwarancję na piśmie. Jeśli coś będzie nie tak, wracamy i poprawiamy.</p>
+    </div>
+  </div>
+  <div class="trust-mini">
+    <div class="trust-item rv d1">
+      <div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4v-5h4v-5h4V5h4"/></svg></div>
+      <div><h4>Płatność etapami</h4><p>Płacisz za kolejne etapy prac, nie wszystko z góry.</p></div>
+    </div>
+    <div class="trust-item rv d2">
+      <div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 18 0z"/><path d="M12 12v6a2 2 0 0 0 4 0"/><path d="M12 3v0"/></svg></div>
+      <div><h4>Ubezpieczenie OC</h4><p>Firma ma polisę OC na wypadek szkód podczas prac.</p></div>
+    </div>
+    <div class="trust-item rv d3">
+      <div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div>
+      <div><h4>Zabezpieczenie i sprzątanie</h4><p>Zabezpieczamy meble i podłogi, a po pracach sprzątamy.</p></div>
+    </div>
+    <div class="trust-item rv d1">
+      <div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+      <div><h4>Pomoc w doborze materiałów</h4><p>Doradzimy płytki, farby i armaturę, pomożemy je kupić.</p></div>
+    </div>
+    <div class="trust-item rv d2">
+      <div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+      <div><h4>Darmowa wycena na miejscu</h4><p>Przyjeżdżamy, mierzymy i wyceniamy bez opłat.</p></div>
+    </div>
+    <div class="trust-item rv d3">
+      <div class="trust-ic sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></div>
+      <div><h4>Jedna osoba od A do Z</h4><p>Daniel prowadzi remont od wyceny po odbiór kluczy.</p></div>
     </div>
   </div>
 </section>
