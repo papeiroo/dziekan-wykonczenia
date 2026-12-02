@@ -9,7 +9,7 @@
 <meta name="robots" content="index, follow">
 <meta name="geo.region" content="PL-PM">
 <meta name="geo.placename" content="Gdynia">
-<link rel="canonical" href="https://papeiroo.github.io/dziekan-wykonczenia/">
+<link rel="canonical" href="https://danielwykonczeniapodklucz.pl/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#0d0d0d">
@@ -17,13 +17,13 @@
 <meta property="og:title" content="Wykończenia Pod Klucz Gdynia — Daniel Dziekanowski">
 <meta property="og:description" content="Kompleksowe remonty i wykończenia mieszkań w Gdyni i Trójmieście. Bezpłatna wycena, terminowość, gwarancja jakości. Zadzwoń: 729 932 297.">
 <meta property="og:locale" content="pl_PL">
-<meta property="og:url" content="https://papeiroo.github.io/dziekan-wykonczenia/">
-<meta property="og:image" content="https://papeiroo.github.io/dziekan-wykonczenia/img/og-image.jpg">
+<meta property="og:url" content="https://danielwykonczeniapodklucz.pl/">
+<meta property="og:image" content="https://danielwykonczeniapodklucz.pl/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:image" content="https://papeiroo.github.io/dziekan-wykonczenia/img/og-image.jpg">
+<meta name="twitter:image" content="https://danielwykonczeniapodklucz.pl/img/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Wykończenia Pod Klucz Gdynia — DZIEKAN">
+<meta name="twitter:title" content="Wykończenia Pod Klucz Gdynia — Daniel Dziekanowski">
 <meta name="twitter:description" content="Remonty i wykończenia pod klucz w Gdyni i Trójmieście. Bezpłatna wycena.">
 <script type="application/ld+json">
 {
@@ -32,10 +32,10 @@
   "name": "WYKOŃCZENIA POD KLUCZ Daniel Dziekanowski",
   "alternateName": "DZIEKAN Wykończenia",
   "description": "Kompleksowe wykończenia i remonty mieszkań i domów pod klucz w Gdyni i okolicach: łazienki, kuchnie, gładzie, podłogi, zabudowy GK.",
-  "url": "https://papeiroo.github.io/dziekan-wykonczenia/",
+  "url": "https://danielwykonczeniapodklucz.pl/",
   "telephone": "+48729932297",
-  "image": "https://papeiroo.github.io/dziekan-wykonczenia/img/og-image.jpg",
-  "logo": "https://papeiroo.github.io/dziekan-wykonczenia/img/favicon.svg",
+  "image": "https://danielwykonczeniapodklucz.pl/img/og-image.jpg",
+  "logo": "https://danielwykonczeniapodklucz.pl/img/favicon.svg",
   "founder": { "@type": "Person", "name": "Daniel Dziekanowski" },
   "foundingDate": "2018",
   "taxID": "7133140235",
@@ -1084,6 +1084,7 @@
       <div class="fg"><label>Opis (opcjonalnie)</label><textarea placeholder="Stan obecny, zakres prac, uwagi..."></textarea></div>
       <label class="form-consent" id="form-consent"><input type="checkbox" id="rodo-ok" required onchange="this.parentNode.classList.remove('err')"> <span>Zapoznałem/am się z <a href="polityka-prywatnosci.html" target="_blank">polityką prywatności</a> i wyrażam zgodę na kontakt w sprawie wyceny.</span></label>
       <button class="form-btn" onclick="submitForm(this)">Wyślij zapytanie o wycenę — bezpłatnie</button>
+      <input type="text" class="hp-field" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
       <div class="form-msg" id="form-msg" role="status" aria-live="polite"></div>
       <p class="form-rodo">Administratorem danych jest WYKOŃCZENIA POD KLUCZ Daniel Dziekanowski (NIP 7133140235). Dane podane w formularzu przetwarzamy wyłącznie w celu odpowiedzi na zapytanie i przygotowania wyceny (art. 6 ust. 1 lit. b RODO). Masz prawo dostępu do danych, ich sprostowania, usunięcia i wniesienia sprzeciwu. Szczegóły w <a href="polityka-prywatnosci.html" target="_blank">polityce prywatności</a>.</p>
     </div>
@@ -1294,23 +1295,45 @@ function submitForm(btn){
   phoneFg.classList.toggle('err', !phone);
   if(!phone){ f[1].focus(); return; }
   if(ok && !ok.checked){ document.getElementById('form-consent').classList.add('err'); ok.focus(); return; }
-  const lines = ['Zapytanie o wycenę ze strony:'];
-  if(service) lines.push('Usługa: ' + service);
-  if(area) lines.push('Powierzchnia: ' + area + ' m²');
-  if(city) lines.push('Miasto: ' + city);
-  if(start) lines.push('Start: ' + start);
-  if(desc) lines.push('Opis: ' + desc);
-  lines.push((name || 'Klient') + ', tel. ' + phone + (email ? ', ' + email : ''));
-  const text = lines.join('\n');
   const msg = document.getElementById('form-msg');
-  const mobile = matchMedia('(pointer:coarse)').matches;
   const T = window.SITE_TEL || {raw:'+48729932297', txt:'729 932 297'};
-  msg.innerHTML = mobile
-    ? 'Otwieram SMS z Twoim zapytaniem — wystarczy kliknąć „Wyślij”. Jeśli się nie otworzył, zadzwoń: <a href="tel:'+T.raw+'">'+T.txt+'</a>.'
-    : 'Wyślij to zapytanie SMS-em lub zadzwoń: <a href="tel:'+T.raw+'">'+T.txt+'</a>. Możesz też napisać na <a href="https://www.facebook.com/profile.php?id=100037191267269" target="_blank" rel="noopener">Messengerze</a>.<pre></pre>';
-  const pre = msg.querySelector('pre'); if(pre) pre.textContent = text;
-  msg.classList.add('on');
-  if(mobile) location.href = 'sms:'+T.raw+'?&body=' + encodeURIComponent(text);
+  const hp = box.querySelector('.hp-field');
+  const label = btn.textContent;
+  btn.disabled = true; btn.textContent = 'Wysyłam…';
+  msg.classList.remove('on');
+
+  function fallback(err){
+    const lines = ['Zapytanie o wycenę ze strony:'];
+    if(service) lines.push('Usługa: ' + service);
+    if(area) lines.push('Powierzchnia: ' + area + ' m²');
+    if(city) lines.push('Miasto: ' + city);
+    if(start) lines.push('Start: ' + start);
+    if(desc) lines.push('Opis: ' + desc);
+    lines.push((name || 'Klient') + ', tel. ' + phone + (email ? ', ' + email : ''));
+    const text = lines.join('\n');
+    msg.innerHTML = (err ? err + ' ' : 'Nie udało się wysłać formularza. ') +
+      'Zadzwoń: <a href="tel:'+T.raw+'">'+T.txt+'</a> albo <a href="sms:'+T.raw+'?&body='+encodeURIComponent(text)+'">wyślij to zapytanie SMS-em</a>.<pre></pre>';
+    msg.querySelector('pre').textContent = text;
+    msg.classList.add('on');
+  }
+
+  fetch('send.php', {
+    method:'POST', headers:{'Content-Type':'application/json'},
+    body: JSON.stringify({ name, phone, email, city, service, area, start, desc, consent: !!(ok && ok.checked), website: hp ? hp.value : '' })
+  })
+  .then(r => r.json().catch(() => ({ok:false})).then(j => ({status:r.status, j})))
+  .then(({status, j}) => {
+    if(j && j.ok){
+      msg.innerHTML = '<b>Dziękujemy! Zapytanie zostało wysłane.</b> Odezwiemy się najszybciej, jak to możliwe — zwykle tego samego dnia. W pilnej sprawie zadzwoń: <a href="tel:'+T.raw+'">'+T.txt+'</a>.';
+      msg.classList.add('on');
+      f.forEach(el => { if(el.tagName === 'SELECT') el.selectedIndex = 0; else el.value = ''; });
+      if(ok) ok.checked = false;
+    } else {
+      fallback(status === 429 || status === 422 ? (j && j.error) : '');
+    }
+  })
+  .catch(() => fallback(''))
+  .finally(() => { btn.disabled = false; btn.textContent = label; });
 }
 
 

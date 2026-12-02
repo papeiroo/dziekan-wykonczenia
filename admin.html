@@ -113,28 +113,36 @@
   <!-- LOGOWANIE -->
   <div class="login" id="login">
     <h1>Panel strony</h1>
-    <p>Tu zmienisz teksty na stronie: wolny termin, usługi, opinie klientów, telefon i inne. Żeby zapisywać zmiany, wklej klucz dostępu, który dostałeś.</p>
+    <p>Tu zmienisz teksty na stronie: wolny termin, usługi, opinie klientów, telefon i inne.</p>
     <div class="fld" style="margin-top:0">
-      <label for="tok">Klucz dostępu</label>
-      <input type="password" id="tok" placeholder="github_pat_…" autocomplete="off" spellcheck="false">
+      <label for="tok">Hasło</label>
+      <input type="password" id="tok" autocomplete="current-password" spellcheck="false">
     </div>
-    <label class="chk"><input type="checkbox" id="remember" checked> Zapamiętaj na tym urządzeniu</label>
     <div class="row">
       <button class="btn main" id="btnLogin" type="button">Zaloguj</button>
       <button class="btn ghost" id="btnDemo" type="button">Tylko podgląd (bez zapisu)</button>
     </div>
     <div class="status err" id="loginErr" style="margin-top:14px"></div>
-    <div class="hint">Klucz zapisuje się tylko w tej przeglądarce. Nie wysyłaj go nikomu i nie loguj się na cudzym komputerze bez odznaczenia „Zapamiętaj”.</div>
+    <div class="hint">Po zamknięciu przeglądarki trzeba zalogować się ponownie. Hasło możesz zmienić w panelu, na samym dole.</div>
   </div>
 
   <!-- EDYTOR -->
   <div id="editor" class="hidden">
     <div class="intro">
       <h1>Treści strony</h1>
-      <p>Rozwiń sekcję, popraw tekst i kliknij <b>Zapisz na stronie</b>. Zmiany pojawią się na stronie po 1–2 minutach. Przycisk <b>Podgląd</b> pokazuje stronę z Twoimi zmianami, zanim je zapiszesz. W tytułach Enter oznacza nową linię.</p>
+      <p>Rozwiń sekcję, popraw tekst i kliknij <b>Zapisz na stronie</b>. Zmiany są widoczne od razu po odświeżeniu strony. Przycisk <b>Podgląd</b> pokazuje stronę z Twoimi zmianami, zanim je zapiszesz. W tytułach Enter oznacza nową linię.</p>
       <div class="demo-note hidden" id="demoNote">Tryb podglądu: możesz wszystko edytować i oglądać w Podglądzie, ale zapis na stronie jest wyłączony.</div>
     </div>
     <div id="form"></div>
+    <details class="sec" id="settings"><summary><div style="flex:1"><h2>Kopie zapasowe i hasło</h2><small>Przywracanie wcześniejszej wersji treści, zmiana hasła do panelu</small></div></summary><div class="sec-body">
+      <div class="fld"><label for="bkList">Wcześniejsze wersje</label>
+        <div class="icon-row"><select id="bkList"><option value="">— wczytuję… —</option></select><button class="btn sm" type="button" id="btnRestore">Wczytaj</button></div>
+        <div class="help">Każdy zapis tworzy kopię poprzedniej wersji. Po wczytaniu kopii sprawdź ją w Podglądzie i kliknij Zapisz na stronie.</div></div>
+      <div class="item" style="margin-top:22px"><div class="grid2">
+        <div class="fld"><label for="pwOld">Obecne hasło</label><input type="password" id="pwOld" autocomplete="current-password"></div>
+        <div class="fld"><label for="pwNew">Nowe hasło (min. 10 znaków)</label><input type="password" id="pwNew" autocomplete="new-password"></div>
+      </div><button class="btn sm add" type="button" id="btnPw">Zmień hasło</button></div>
+    </div></details>
   </div>
 </div>
 
@@ -142,9 +150,7 @@
 
 <script>
 (function(){
-  var REPO = { owner:'papeiroo', repo:'dziekan-wykonczenia', branch:'main', path:'content.json' };
-  var API = 'https://api.github.com/repos/'+REPO.owner+'/'+REPO.repo+'/contents/'+REPO.path;
-  var LS_TOKEN = 'dz_panel_token', LS_PREV = 'dz_podglad';
+  var LS_PREV = 'dz_podglad';
 
   var ICONS = {
     umowa:['Umowa','<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/>'],
@@ -224,7 +230,7 @@
   ];
 
   /* ── stan ── */
-  var data = null, sha = null, token = null, demo = false, saved = '';
+  var data = null, csrf = null, demo = false, saved = '';
   var $ = function(id){ return document.getElementById(id); };
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
   function toast(msg, err){ var t=$('toast'); t.textContent=msg; t.className='toast on'+(err?' err':''); clearTimeout(t._h); t._h=setTimeout(function(){ t.className='toast'+(err?' err':''); }, err?6000:3500); }
@@ -232,22 +238,12 @@
   function isDirty(){ return JSON.stringify(data)!==saved; }
   function changed(){ var d=isDirty(); $('btnSave').disabled = demo || !d; status(d?'Niezapisane zmiany':(demo?'Tryb podglądu':'Wszystko zapisane'), d?'dirty':(demo?'':'ok')); }
 
-  function b64enc(str){ var b=new TextEncoder().encode(str), s=''; for(var i=0;i<b.length;i++) s+=String.fromCharCode(b[i]); return btoa(s); }
-  function b64dec(b64){ var s=atob(b64.replace(/\s/g,'')), a=new Uint8Array(s.length); for(var i=0;i<s.length;i++) a[i]=s.charCodeAt(i); return new TextDecoder().decode(a); }
-
-  function gh(method, body){
-    return fetch(API + (method==='GET' ? '?ref='+REPO.branch+'&t='+Date.now() : ''), {
-      method:method, cache:'no-store',
-      headers:{ 'Authorization':'Bearer '+token, 'Accept':'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28' },
-      body: body ? JSON.stringify(body) : undefined
-    }).then(function(r){
-      if(r.status===401) throw new Error('Nieprawidłowy albo wygasły klucz dostępu.');
-      if(r.status===403) throw new Error('Klucz nie ma uprawnień do zapisu na tej stronie.');
-      if(r.status===404) throw new Error('Nie znaleziono pliku z treściami albo klucz nie ma dostępu do repozytorium.');
-      if(r.status===409) throw new Error('Ktoś w międzyczasie zmienił treści. Odśwież panel i wprowadź zmiany jeszcze raz.');
-      if(!r.ok) throw new Error('Błąd serwera GitHub ('+r.status+'). Spróbuj za chwilę.');
-      return r.json();
-    });
+  function api(action, extra){
+    var body=Object.assign({action:action}, extra||{});
+    return fetch('api.php',{ method:'POST', credentials:'same-origin', cache:'no-store',
+      headers:{ 'Content-Type':'application/json', 'X-CSRF':csrf||'' }, body:JSON.stringify(body) })
+      .then(function(r){ return r.json().catch(function(){ return {ok:false,error:'Serwer nie odpowiada poprawnie ('+r.status+').'}; }); })
+      .then(function(j){ if(!j.ok) throw new Error(j.error||'Błąd serwera.'); return j; });
   }
 
   /* ── budowanie formularza ── */
@@ -326,32 +322,46 @@
 
   /* ── logowanie / ładowanie ── */
   function start(json){
-    data=json; saved=JSON.stringify(data);
+    var keep = data && isDirty();
+    saved=JSON.stringify(json); if(!keep) data=json;
     $('login').classList.add('hidden'); $('editor').classList.remove('hidden');
     ['btnPreview','btnSave','btnOut'].forEach(function(id){ $(id).classList.remove('hidden'); });
     $('demoNote').classList.toggle('hidden', !demo);
     render(); changed();
   }
-  function login(t, remember){
-    token=t; demo=false; $('loginErr').textContent=''; $('btnLogin').disabled=true; $('btnLogin').textContent='Łączę…';
-    gh('GET').then(function(j){
-      sha=j.sha; if(remember) localStorage.setItem(LS_TOKEN, t); else sessionStorage.setItem(LS_TOKEN, t);
-      start(JSON.parse(b64dec(j.content)));
-    }).catch(function(err){
-      localStorage.removeItem(LS_TOKEN); sessionStorage.removeItem(LS_TOKEN);
-      $('loginErr').textContent=err.message||'Nie udało się połączyć.';
-    }).then(function(){ $('btnLogin').disabled=false; $('btnLogin').textContent='Zaloguj'; });
+  function loadContent(){
+    return fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw new Error('Nie udało się wczytać treści strony.'); return r.json(); });
   }
-  $('btnLogin').onclick=function(){ var t=$('tok').value.trim(); if(!t){ $('loginErr').textContent='Wklej klucz dostępu.'; return; } login(t, $('remember').checked); };
-  $('tok').addEventListener('keydown', function(e){ if(e.key==='Enter') $('btnLogin').click(); });
-  $('btnDemo').onclick=function(){
-    demo=true;
-    fetch('content.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ return r.json(); }).then(start)
-      .catch(function(){ $('loginErr').textContent='Nie udało się wczytać treści strony.'; });
+  function loadBackups(){
+    api('backups').then(function(j){
+      var sel=$('bkList');
+      sel.innerHTML = j.list.length ? j.list.map(function(n){ var m=n.match(/content-(\d{4})-(\d\d)-(\d\d)_(\d\d)-(\d\d)/); return '<option value="'+n+'">'+(m?m[3]+'.'+m[2]+'.'+m[1]+', '+m[4]+':'+m[5]:n)+'</option>'; }).join('') : '<option value="">Brak kopii — pojawią się po pierwszym zapisie</option>';
+    }).catch(function(){});
+  }
+  function enter(){ return loadContent().then(function(j){ start(j); if(!demo) loadBackups(); }); }
+  $('btnLogin').onclick=function(){
+    var pw=$('tok').value; if(!pw){ $('loginErr').textContent='Wpisz hasło.'; return; }
+    $('loginErr').textContent=''; $('btnLogin').disabled=true; $('btnLogin').textContent='Loguję…';
+    demo=false;
+    api('login',{password:pw}).then(function(j){ csrf=j.csrf; $('tok').value=''; return enter(); })
+      .catch(function(err){ $('loginErr').textContent=err.message; })
+      .then(function(){ $('btnLogin').disabled=false; $('btnLogin').textContent='Zaloguj'; });
   };
+  $('tok').addEventListener('keydown', function(e){ if(e.key==='Enter') $('btnLogin').click(); });
+  $('btnDemo').onclick=function(){ demo=true; $('settings').classList.add('hidden'); enter().catch(function(e){ $('loginErr').textContent=e.message; }); };
   $('btnOut').onclick=function(){
-    if(isDirty() && !confirm('Masz niezapisane zmiany. Na pewno wylogować?')) return;
-    localStorage.removeItem(LS_TOKEN); sessionStorage.removeItem(LS_TOKEN); location.reload();
+    if(!demo && isDirty() && !confirm('Masz niezapisane zmiany. Na pewno wylogować?')) return;
+    (demo?Promise.resolve():api('logout')).catch(function(){}).then(function(){ location.reload(); });
+  };
+  $('btnRestore').onclick=function(){
+    var n=$('bkList').value; if(!n) return;
+    if(isDirty() && !confirm('Wczytanie kopii zastąpi niezapisane zmiany. Kontynuować?')) return;
+    api('restore',{name:n}).then(function(j){ data=j.data; render(); changed(); toast('Wczytano kopię. Sprawdź w Podglądzie i kliknij Zapisz na stronie.'); })
+      .catch(function(e){ toast(e.message,true); });
+  };
+  $('btnPw').onclick=function(){
+    api('password',{old:$('pwOld').value,new:$('pwNew').value}).then(function(){ $('pwOld').value=''; $('pwNew').value=''; toast('Hasło zmienione.'); })
+      .catch(function(e){ toast(e.message,true); });
   };
 
   /* ── podgląd / zapis ── */
@@ -362,15 +372,16 @@
   $('btnSave').onclick=function(){
     if(demo || !isDirty()) return;
     var btn=$('btnSave'); btn.disabled=true; status('Zapisuję…');
-    var json=JSON.stringify(data,null,2)+'\n';
-    gh('PUT', { message:'Panel: aktualizacja treści strony', content:b64enc(json), sha:sha, branch:REPO.branch })
-      .then(function(j){ sha=j.content.sha; saved=JSON.stringify(data); changed(); toast('Zapisane. Zmiany będą widoczne na stronie za 1–2 minuty.'); })
-      .catch(function(err){ status('Błąd zapisu','err'); btn.disabled=false; toast(err.message, true); });
+    api('save',{data:data})
+      .then(function(){ saved=JSON.stringify(data); changed(); loadBackups(); toast('Zapisane. Zmiany są już na stronie.'); })
+      .catch(function(err){
+        status('Błąd zapisu','err'); btn.disabled=false; toast(err.message, true);
+        if(/Sesja wygasła|Odśwież/.test(err.message)){ $('editor').classList.add('hidden'); $('login').classList.remove('hidden'); }
+      });
   };
   window.addEventListener('beforeunload', function(e){ if(data && !demo && isDirty()){ e.preventDefault(); e.returnValue=''; } });
 
-  var t0=localStorage.getItem(LS_TOKEN)||sessionStorage.getItem(LS_TOKEN);
-  if(t0){ $('tok').value=t0; login(t0, !!localStorage.getItem(LS_TOKEN)); }
+  api('status').then(function(j){ if(j.logged){ csrf=j.csrf; enter(); } }).catch(function(){});
 })();
 </script>
 </body>
